@@ -1,6 +1,6 @@
 # Devartia Portfolio
 
-A responsive, static Astro 5 + TypeScript portfolio with Markdown content collections, React-rendered Lucide icons, CSS theme tokens and minimal client-side JavaScript. Crafted with ❤️ from developers by developer.
+A modern, responsive portfolio and blog theme for software developers, built with Astro, TypeScript, and React. Showcase your projects, highlight your services, and share your knowledge through a fast, customizable, and Markdown-powered website.
 
 ## 🔥 Getting started
 
