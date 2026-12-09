@@ -1,0 +1,43 @@
+---
+import '../styles/global.css';
+import { site, navigation } from '../config/site';
+import { Terminal, Menu, X, Sun, Moon, Github, Linkedin, ArrowUpRight } from 'lucide-react';
+interface Props { title?: string; description?: string; image?: string; }
+const { title, description = site.description, image } = Astro.props;
+const pageTitle = title ? `${title} | ${site.name}` : `${site.name} | ${site.role}`;
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+---
+<!doctype html>
+<html lang={site.locale}>
+<head>
+  <meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>{pageTitle}</title><meta name="description" content={description}/>
+  <meta property="og:title" content={pageTitle}/><meta property="og:description" content={description}/>
+  {image && <meta property="og:image" content={image}/>}
+  <meta name="theme-color" content="#101114"/>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
+  <script is:inline>try { const t=localStorage.getItem('theme'); document.documentElement.dataset.theme=t==='light'||t==='dark'?t:'dark'; } catch { document.documentElement.dataset.theme='dark'; }</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="header"><div class="container header-inner">
+    <a class="brand" href="/" aria-label={`${site.name} home`}><span class="brand-icon"><Terminal size={19}/></span>{site.brand}<span class="accent">.</span></a>
+    <nav id="navigation" aria-label="Main navigation">{navigation.map(({label,href}) => {const target = href.replace(/\/$/,'') || '/'; const active=target==='/'?path==='/':path===target||path.startsWith(target+'/'); return <a href={href} aria-current={active?'page':undefined} class:list={{active}}>{label}</a>})}</nav>
+    <div class="header-actions"><button id="theme-toggle" class="icon-button" type="button" aria-label="Switch color theme"><span class="sun"><Sun size={19}/></span><span class="moon"><Moon size={19}/></span></button><button id="menu-toggle" class="icon-button menu-toggle" type="button" aria-controls="navigation" aria-expanded="false" aria-label="Open menu"><span class="menu-open"><Menu size={23}/></span><span class="menu-close"><X size={23}/></span></button></div>
+  </div></header>
+  <main id="main"><slot/></main>
+  <footer class="footer"><div class="container footer-inner"><div><a class="brand" href="/"><span class="brand-icon"><Terminal size={17}/></span>{site.brand}<span class="accent">.</span></a><p>© {new Date().getFullYear()} {site.name}. Built with Astro.</p></div><div class="footer-links">{site.github && <a href={site.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub"><Github size={20}/></a>}{site.linkedin && <a href={site.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><Linkedin size={20}/></a>}<a href="/contact/">Contact <ArrowUpRight size={15}/></a></div></div></footer>
+  <script>
+    const root = document.documentElement;
+    const theme = document.querySelector<HTMLButtonElement>('#theme-toggle');
+    const menu = document.querySelector<HTMLButtonElement>('#menu-toggle');
+    const nav = document.querySelector<HTMLElement>('#navigation');
+    function syncTheme() { theme?.setAttribute('aria-label', root.dataset.theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme'); }
+    syncTheme();
+    theme?.addEventListener('click', () => { const next = root.dataset.theme === 'light' ? 'dark' : 'light'; root.dataset.theme = next; try {localStorage.setItem('theme', next);} catch {} syncTheme(); });
+    function closeMenu() { menu?.setAttribute('aria-expanded','false'); menu?.setAttribute('aria-label','Open menu'); nav?.classList.remove('open'); }
+    menu?.addEventListener('click', () => { if(menu.getAttribute('aria-expanded')==='true') closeMenu(); else { menu.setAttribute('aria-expanded','true'); menu.setAttribute('aria-label','Close menu'); nav?.classList.add('open'); } });
+    nav?.addEventListener('click', (e) => {if(e.target instanceof HTMLAnchorElement) closeMenu();});
+    document.addEventListener('keydown', (e) => {if(e.key==='Escape' && menu?.getAttribute('aria-expanded')==='true'){closeMenu();menu.focus();}});
+  </script>
+</body></html>

@@ -1,0 +1,9 @@
+---
+import Base from '../../layouts/Base.astro'; import PageIntro from '../../components/PageIntro.astro'; import ProjectCard from '../../components/ProjectCard.astro'; import {getProjects} from '../../lib/content';
+const projects=await getProjects();const tags=[...new Set(projects.flatMap(p=>p.data.tags))].sort();
+---
+<Base title="Projects"><div class="container inner-page"><PageIntro label="MY WORK" title="Projects" description="Selected applications, experiments and practical software solutions."/><div class="filter-bar" hidden id="project-filters"><button type="button" data-filter="" aria-pressed="true">All</button>{tags.map(tag=><button type="button" data-filter={tag} aria-pressed="false">{tag}</button>)}</div><p id="filter-status" class="sr-only" aria-live="polite"></p><div id="project-list" class="project-grid">{projects.map(entry=><ProjectCard entry={entry}/>)}</div>{projects.length===0 && <p class="muted">No projects published yet.</p>}</div></Base>
+<script>
+const filters=document.querySelector<HTMLElement>('#project-filters'); const cards=[...document.querySelectorAll<HTMLElement>('#project-list [data-tags]')]; const status=document.querySelector('#filter-status');
+if(filters){filters.hidden=false;filters.addEventListener('click',e=>{const btn=(e.target as HTMLElement).closest<HTMLButtonElement>('button[data-filter]');if(!btn)return;const tag=btn.dataset.filter;filters.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));let count=0;cards.forEach(card=>{const tags=JSON.parse(card.dataset.tags||'[]') as string[];card.hidden=!!tag&&!tags.includes(tag);if(!card.hidden)count++;});if(status)status.textContent=`${count} projects shown`;});}
+</script>

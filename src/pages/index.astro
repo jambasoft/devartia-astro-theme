@@ -1,0 +1,197 @@
+---
+import Base from "../layouts/Base.astro";
+import SectionHeading from "../components/SectionHeading.astro";
+import ProjectCard from "../components/ProjectCard.astro";
+import PostCard from "../components/PostCard.astro";
+import ServiceCard from "../components/ServiceCard.astro";
+import ContactCTA from "../components/ContactCTA.astro";
+import { site } from "../config/site";
+import { getProjects, getPosts, getServices } from "../lib/content";
+import { ArrowUpRight, ArrowDown, Terminal } from "lucide-react";
+const [projects, posts, services] = await Promise.all([
+  getProjects(),
+  getPosts(),
+  getServices(),
+]);
+---
+
+<Base>
+  <div class="container">
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="status">
+          <i></i>
+          {site.availability}
+        </span>
+        <p class="hero-label">HELLO, I'M {site.name.toUpperCase()}</p>
+        <h1>
+          {site.hero.title} <em>{site.hero.highlight}</em>
+        </h1>
+        <p class="lead">{site.hero.description}</p>
+        <div class="hero-actions">
+          <a class="button primary" href="/projects/">
+            Explore my work <ArrowUpRight size={19} />
+          </a>
+          <a class="button secondary" href="/contact/">
+            Let's talk
+          </a>
+        </div>
+      </div>
+      <div class="terminal-art" aria-hidden="true">
+        <div class="terminal-header">
+          <div class="dots">
+            <i></i>
+            <i></i>
+            <i></i>
+          </div>
+          <span>developer.ts</span>
+          <Terminal size={17} />
+        </div>
+        <div class="terminal-code">
+          <div>
+            <small>01</small>
+            <span class="code-muted">// A little about me</span>
+          </div>
+          <div>
+            <small>02</small>
+            <span>
+              <b>const</b> developer = {"{"}
+            </span>
+          </div>
+          <div>
+            <small>03</small>
+            <span>
+              {" "}
+              name: <em>'{site.name.split(" ")[0]}'</em>,
+            </span>
+          </div>
+          <div>
+            <small>04</small>
+            <span>
+              {" "}
+              role: <em>'{site.role}'</em>,
+            </span>
+          </div>
+          <div>
+            <small>05</small>
+            <span> focus: [</span>
+          </div>
+          <div>
+            <small>06</small>
+            <span>
+              {" "}
+              <em>'Clean code'</em>,
+            </span>
+          </div>
+          <div>
+            <small>07</small>
+            <span>
+              {" "}
+              <em>'Real problems'</em>,
+            </span>
+          </div>
+          <div>
+            <small>08</small>
+            <span>
+              {" "}
+              <em>'Better experiences'</em>
+            </span>
+          </div>
+          <div>
+            <small>09</small>
+            <span> ],</span>
+          </div>
+          <div>
+            <small>10</small>
+            <span>
+              {" "}
+              learning: <b>true</b>
+            </span>
+          </div>
+          <div>
+            <small>11</small>
+            <span>{"}"};</span>
+          </div>
+          <div>
+            <small>12</small>
+            <span class="cursor">▌</span>
+          </div>
+        </div>
+        <div class="terminal-footer">
+          <span>
+            <i></i> TypeScript
+          </span>
+          <span>UTF-8 · LF</span>
+        </div>
+      </div>
+      <a class="scroll-hint" href="#about">
+        <ArrowDown size={16} /> Scroll to explore
+      </a>
+    </section>
+    <section id="about" class="section about-preview">
+      <SectionHeading
+        index="01"
+        label="ABOUT"
+        title="A little about me"
+        href="/about/"
+        link="More about me"
+      />
+      <div class="about-grid">
+        <p class="about-text">{site.about}</p>
+        <div>
+          <p class="eyebrow">TOOLS & TECHNOLOGIES</p>
+          <div class="tags skills">
+            {site.skills.map((skill) => (
+              <span>{skill}</span>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="section">
+      <SectionHeading
+        index="02"
+        label="WHAT I DO"
+        title="Services"
+        description="Practical solutions, designed around real needs."
+        href="/services/"
+      />
+      <div class="service-grid">
+        {services.slice(0, 6).map((entry) => (
+          <ServiceCard entry={entry} />
+        ))}
+      </div>
+    </section>
+    <section class="section">
+      <SectionHeading
+        index="03"
+        label="SELECTED WORK"
+        title="Recent projects"
+        description="A look at what I've been building."
+        href="/projects/"
+      />
+      <div class="project-grid">
+        {projects.slice(0, 4).map((entry) => (
+          <ProjectCard entry={entry} />
+        ))}
+      </div>
+    </section>
+    <section class="section">
+      <SectionHeading
+        index="04"
+        label="THE BLOG"
+        title="Latest news"
+        description="Thoughts, experiments and notes from the world of software development."
+        href="/news/"
+      />
+      <div class="post-grid">
+        {posts.slice(0, 3).map((entry) => (
+          <PostCard entry={entry} />
+        ))}
+      </div>
+    </section>
+    <section class="section">
+      <ContactCTA />
+    </section>
+  </div>
+</Base>

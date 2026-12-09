@@ -1,0 +1,6 @@
+---
+import Base from '../../layouts/Base.astro'; import {getPosts,formatDate} from '../../lib/content'; import {render} from 'astro:content'; import {ArrowLeft} from 'lucide-react';
+export async function getStaticPaths(){return (await getPosts()).map(entry=>({params:{slug:entry.id},props:{entry}}));}
+const {entry}=Astro.props;const d=entry.data;const {Content}=await render(entry);
+---
+<Base title={d.title} description={d.description} image={d.image}><article class="container inner-page article-page"><a class="text-link back" href="/news/"><ArrowLeft size={17}/> All articles</a><p class="eyebrow">ARTICLE / <time datetime={d.date.toISOString()}>{formatDate(d.date)}</time></p><h1>{d.title}</h1><p class="lead">{d.description}</p><div class="tags skills">{d.tags.map(tag=><span>{tag}</span>)}</div><img class="article-cover" src={d.image} alt={d.imageAlt} width="960" height="540"/><div class="prose"><Content/></div></article></Base>

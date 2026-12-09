@@ -1,0 +1,6 @@
+---
+import Base from '../../layouts/Base.astro'; import ServiceIcon from '../../components/ServiceIcon'; import ContactCTA from '../../components/ContactCTA.astro'; import {getServices} from '../../lib/content'; import {render} from 'astro:content'; import {ArrowLeft} from 'lucide-react';
+export async function getStaticPaths(){return (await getServices()).map(entry=>({params:{slug:entry.id},props:{entry}}));}
+const {entry}=Astro.props;const d=entry.data;const {Content}=await render(entry);
+---
+<Base title={d.title} description={d.description}><article class="container inner-page article-page"><a class="text-link back" href="/services/"><ArrowLeft size={17}/> All services</a><span class="service-icon large"><ServiceIcon name={d.icon} size={36}/></span><p class="eyebrow">SERVICE</p><h1>{d.title}<span class="accent">.</span></h1><p class="lead">{d.description}</p><div class="prose"><Content/></div><section class="section"><ContactCTA/></section></article></Base>

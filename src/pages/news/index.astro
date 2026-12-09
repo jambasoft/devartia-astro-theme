@@ -1,0 +1,4 @@
+---
+import Base from '../../layouts/Base.astro'; import PageIntro from '../../components/PageIntro.astro'; import PostCard from '../../components/PostCard.astro'; import {getPosts} from '../../lib/content'; const posts=await getPosts();
+---
+<Base title="News"><div class="container inner-page"><PageIntro label="THE BLOG" title="News & articles" description="Engineering notes, development ideas and things worth sharing."/><div class="post-grid">{posts.map(entry=><PostCard entry={entry}/>)}</div>{posts.length===0 && <p class="muted">No articles published yet.</p>}</div></Base>

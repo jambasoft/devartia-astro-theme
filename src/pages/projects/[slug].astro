@@ -1,0 +1,6 @@
+---
+import Base from '../../layouts/Base.astro'; import {getProjects,formatDate} from '../../lib/content'; import {render} from 'astro:content'; import {ArrowLeft, ExternalLink, Github} from 'lucide-react';
+export async function getStaticPaths(){return (await getProjects()).map(entry=>({params:{slug:entry.id},props:{entry}}));}
+const {entry}=Astro.props;const d=entry.data;const {Content}=await render(entry);
+---
+<Base title={d.title} description={d.description} image={d.image}><article class="container inner-page article-page"><a class="text-link back" href="/projects/"><ArrowLeft size={17}/> All projects</a><p class="eyebrow">CASE STUDY / {formatDate(d.date)}</p><h1>{d.title}<span class="accent">.</span></h1><p class="lead">{d.description}</p><div class="tags skills">{d.tags.map(tag=><span>{tag}</span>)}</div><div class="hero-actions">{d.previewUrl && <a class="button primary" href={d.previewUrl} target="_blank" rel="noopener noreferrer">Live preview <ExternalLink size={17}/></a>}{d.github && <a class="button secondary" href={d.github} target="_blank" rel="noopener noreferrer"><Github size={18}/> GitHub</a>}</div><img class="article-cover" src={d.image} alt={d.imageAlt} width="960" height="540"/><div class="prose"><aside class="problem-box"><h2>The problem</h2><p>{d.problem}</p></aside><Content/></div></article></Base>

@@ -1,0 +1,8 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { ArrowUpRight } from 'lucide-react';
+import ServiceIcon from './ServiceIcon';
+interface Props {entry: CollectionEntry<'services'>;}
+const {entry}=Astro.props;
+---
+<a class="service-card" href={`/services/${entry.id}/`}><div class="service-top"><span class="service-icon"><ServiceIcon name={entry.data.icon}/></span><ArrowUpRight size={20} aria-hidden="true"/></div><h3>{entry.data.title}</h3><p>{entry.data.description}</p><span class="service-more">Explore service <ArrowUpRight size={15}/></span></a>

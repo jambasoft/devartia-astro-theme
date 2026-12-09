@@ -1,0 +1,7 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { ArrowUpRight, Github, ExternalLink } from 'lucide-react';
+interface Props { entry: CollectionEntry<'projects'>; }
+const {entry}=Astro.props; const d=entry.data; const href=`/projects/${entry.id}/`;
+---
+<article class="card project-card" data-tags={JSON.stringify(d.tags)}><a class="card-media" href={href} aria-label={`Read about ${d.title}`}><img src={d.image} alt={d.imageAlt} width="960" height="540" loading="lazy" decoding="async"/>{d.featured && <span class="media-badge">Featured</span>}</a><div class="card-body"><div class="card-title"><h3><a href={href}>{d.title}</a></h3><ArrowUpRight size={19} aria-hidden="true"/></div><p>{d.description}</p><p class="problem"><strong>Solves:</strong> {d.problem}</p><div class="tags">{d.tags.map(tag=><span>{tag}</span>)}</div><div class="card-actions"><a href={href}>Case study <ArrowUpRight size={15}/></a>{d.previewUrl && <a href={d.previewUrl} target="_blank" rel="noopener noreferrer"><ExternalLink size={15}/> Live preview</a>}{d.github && <a href={d.github} target="_blank" rel="noopener noreferrer"><Github size={15}/> GitHub</a>}</div></div></article>

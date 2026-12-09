@@ -1,0 +1,4 @@
+---
+import Base from '../../layouts/Base.astro'; import PageIntro from '../../components/PageIntro.astro'; import ServiceCard from '../../components/ServiceCard.astro'; import ContactCTA from '../../components/ContactCTA.astro'; import {getServices} from '../../lib/content'; const services=await getServices();
+---
+<Base title="Services"><div class="container inner-page"><PageIntro label="WHAT I DO" title="Services" description="From idea to implementation, software built around your needs."/><div class="service-grid">{services.map(entry=><ServiceCard entry={entry}/>)}</div>{services.length===0 && <p class="muted">No services published yet.</p>}<section class="section"><ContactCTA/></section></div></Base>
